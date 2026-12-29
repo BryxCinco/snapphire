@@ -71,8 +71,10 @@ form { display: grid; gap: 14px } form > label { display: grid; gap: 6px; font: 
 .drop { position: fixed; inset: 14px; z-index: 30; display: grid; place-items: center; background: rgb(18 41 164 / .93); color: #fff; font: 700 2.6rem var(--head); pointer-events: none }
 
 @media (max-width: 420px) { .tray .mark { width: 92px; height: 92px } .tray h2 { font-size: 1.4rem } }
+@media (max-width: 899px) { .desk { display: none } }
 @media (min-width: 900px) {
   .app:not(.bare) { padding: 0 0 40px 264px } .topbar, .tabs { display: none } .page { padding: 28px 36px }
+  .rail .btn + .btn { margin-top: -12px }
   .rail { position: fixed; inset: 0 auto 0 0; width: 264px; padding: 26px 18px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; background: var(--lift) } .rail nav { display: grid } .rail nav a { display: flex; align-items: center; gap: 13px; min-height: 44px; padding: 0 12px; text-decoration: none; font-weight: 600; color: var(--soft) } .rail [aria-current] { background: var(--well); color: var(--ink) !important } .rail small { margin-left: auto; font-size: .875rem; font-weight: 500 } .rail-albums { border-top: 1px solid var(--line); padding-top: 16px }
   .tray { grid-template-columns: auto 1fr auto; padding: 26px 40px 26px 32px } .tray .mark { grid-row: auto; width: 140px; height: 140px } .tray h2 { font-size: 2.1rem } .strip { margin: 0 0 30px; padding: 8px 0; flex-wrap: wrap } .grid { --h: 220px; gap: 8px } .wall { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 48px 16px }
   .welcome { grid-template-rows: none; align-items: center } .big-gem { position: absolute; margin: 0; width: min(56vw, 104dvh); right: max(-3vw, -40px); top: 50%; translate: 0 -50% } .pitch { padding: 48px 6vw; gap: 22px; width: 47vw; padding-right: 0 } .pitch p { font-size: 1.15rem } .pitch .fine { font-size: 1rem }

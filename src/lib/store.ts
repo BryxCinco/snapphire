@@ -56,14 +56,19 @@ async function patch(ids: string[], p: Partial<Photo>) {
 const hashOf = async (b: Blob) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", await b.arrayBuffer()))].map((x) => x.toString(16).padStart(2, "0")).join("");
 export const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
+/** Photos among picked files. A picked folder also brings its subfolders and other kinds of files; hidden ones are left out. */
+export const onlyPhotos = (l: Iterable<File>) => [...l].filter((f) => (f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name)) && !/(^|\/)\./.test(f.webkitRelativePath || f.name));
+let halt = false;
+export const cancelAdd = () => { halt = true; };
 export async function addFiles(list: File[], sample = false) {
   if (!list.length || state.adding) return;
   const lang = state.settings.lang, known = new Set(state.photos.map((p) => p.hash));
-  let dupes = 0, bad = 0, full = false; const t0 = Date.now(); let added = 0;
+  halt = false; let dupes = 0, bad = 0, full = false; const t0 = Date.now(); let added = 0;
   set({ adding: { total: list.length, done: 0 } });
   void navigator.storage?.persist?.();
   void loadReader().catch(() => {}); for (let i = 0; i < LANES; i++) void warmText(i).catch(() => {}); // get ready while photos are being added
   for (const [i, file] of list.entries()) {
+    if (halt) break;
     try {
       const hash = await hashOf(file);
       if (known.has(hash)) dupes++;
@@ -141,7 +146,7 @@ export async function deleteAlbum(id: string) {
   await (await db).delete("albums", id); set({ albums: state.albums.filter((a) => a.id !== id) }); toast(say(state.settings.lang, "albumDeleted"));
 }
 export async function eraseAll() {
-  stop = true; await wipe(); state.photos.forEach((p) => forgetThumb(p.id));
+  stop = halt = true; await wipe(); state.photos.forEach((p) => forgetThumb(p.id));
   set({ photos: [], albums: BUILT_IN, sorting: null, settings: { ...state.settings, welcomed: false } });
 }
 
