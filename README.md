@@ -10,6 +10,12 @@ npm run build && npm run preview
 
 Open http://localhost:4180. `npm test` runs the sorting tests; `node scripts/test-sorting.mjs clip <folder>` scores a folder of photos named `Album__name.jpg`.
 
+## Publishing on Vercel
+
+Import this repository in Vercel and press Deploy. `vercel.json` holds every setting, and the build downloads the photo reader's files itself.
+
+## Where things are
+
 - `src/lib/extract.ts` and `decide.ts`: reading details and choosing the album
 - `src/lib/gem.ts`: the cut stones used for albums and the first screen
 - `scripts/render-logo.mjs`: renders the 3D logo; `node scripts/make-icons.mjs` puts it in every icon
