@@ -6,7 +6,7 @@ group = 'com.bryxcinco.photoreader'
 version = '1.0.0'
 android {
   namespace "com.bryxcinco.photoreader"
-  defaultConfig { versionCode 1; versionName "1.0.0" }
+  defaultConfig { versionCode 1; versionName "1.0.0"; consumerProguardFiles "consumer-rules.pro" }
 }
 dependencies {
   implementation "com.microsoft.onnxruntime:onnxruntime-android:1.32.0"
