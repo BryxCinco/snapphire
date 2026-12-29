@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Snapphire Test",
+    "slug": "snapphire-test",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "../public/icon-512.png",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.bryxcinco.snapphire.test",
+      "adaptiveIcon": {
+        "foregroundImage": "../public/icon-512.png",
+        "backgroundColor": "#14286F"
+      },
+      "blockedPermissions": [
+        "android.permission.INTERNET",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Snapphire sorts the photos in your gallery on this phone.",
+          "granularPermissions": [
+            "photo"
+          ]
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 28,
+            "buildArchs": [
+              "arm64-v8a",
+              "x86_64"
+            ]
+          }
+        }
+      ],
+      "expo-sqlite"
+    ]
+  }
+}
