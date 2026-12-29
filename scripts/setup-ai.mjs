@@ -9,8 +9,11 @@ for (const d of ["public/ai/ort", "public/ai/ocr"]) rmSync(d, { recursive: true,
 for (const d of [M + "/onnx", "public/ai/ort", "public/ai/ocr"]) mkdirSync(d, { recursive: true });
 for (const f of ["config.json", "preprocessor_config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "onnx/vision_model_quantized.onnx", "onnx/text_model_quantized.onnx"]) {
   if (existsSync(`${M}/${f}`)) continue;
-  const r = await fetch(HF + f); if (!r.ok) throw new Error(`${f}: ${r.status}`);
-  writeFileSync(`${M}/${f}`, Buffer.from(await r.arrayBuffer())); console.log("downloaded", f);
+  for (let tries = 1; ; tries++) {
+    try { const r = await fetch(HF + f); if (!r.ok) throw new Error(`${f}: ${r.status}`); writeFileSync(`${M}/${f}`, Buffer.from(await r.arrayBuffer())); break; }
+    catch (e) { if (tries === 4) throw e; await new Promise((ok) => setTimeout(ok, tries * 3000)); }
+  }
+  console.log("downloaded", f);
 }
 for (const f of readdirSync("node_modules/onnxruntime-web/dist")) if (/^ort-wasm-simd-threaded\.asyncify\.(mjs|wasm)$/.test(f)) cpSync("node_modules/onnxruntime-web/dist/" + f, "public/ai/ort/" + f);
 for (const f of readdirSync("node_modules/tesseract.js-core")) if (/lstm\.wasm\.js$/.test(f)) cpSync("node_modules/tesseract.js-core/" + f, "public/ai/ocr/" + f);
